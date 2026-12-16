@@ -14,6 +14,7 @@ const firebaseConfig = {
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
   appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || undefined,
 }
 
 // Initialize Firebase
@@ -78,18 +79,23 @@ const checkAnalyticsConsent = (): boolean => {
   }
 }
 
+// getAnalytics() sends a page_view on its own, so it only runs with consent. Without a measurementId it
+// fetches the web config from Google, which this project refuses (403), so it also needs one set.
+const canStartAnalytics = (): boolean =>
+  !!app && app.name !== 'mock-app' && !!firebaseConfig.measurementId
+
 const initializeAnalytics = async (): Promise<Analytics | null> => {
   try {
-    if (!app || app.name === 'mock-app') return null
+    analyticsEnabled = checkAnalyticsConsent()
+    if (!analyticsEnabled || !canStartAnalytics()) {
+      if (__DEV__) console.log('Firebase Analytics not started (no consent or no measurementId)')
+      return null
+    }
     const supported = await isSupported()
     if (!supported) return null
 
     analyticsInstance = getAnalytics(app)
-    analyticsEnabled = checkAnalyticsConsent()
-
-    if (__DEV__) {
-      console.log(`Firebase Analytics initialized (${analyticsEnabled ? 'ENABLED' : 'DISABLED'})`)
-    }
+    if (__DEV__) console.log('Firebase Analytics initialized (ENABLED)')
     return analyticsInstance
   } catch (error) {
     console.warn('Firebase Analytics initialization failed:', error)
@@ -104,7 +110,7 @@ export const isAnalyticsEnabled = (): boolean => analyticsEnabled
 export const setAnalyticsEnabled = async (enabled: boolean): Promise<void> => {
   try {
     analyticsEnabled = enabled
-    if (enabled && !analyticsInstance && app && app.name !== 'mock-app') {
+    if (enabled && !analyticsInstance && canStartAnalytics()) {
       const supported = await isSupported()
       if (supported) analyticsInstance = getAnalytics(app)
     }

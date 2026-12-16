@@ -23,14 +23,14 @@ export default function PublicProfileShell() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/90 backdrop-blur">
+    <div className="min-h-screen bg-canvas">
+      <header className="sticky top-0 z-30 border-b border-line bg-glass backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
           <Link to="/" className="flex items-center gap-2">
             <img src="/images/logo.png" alt="CultivaNetwork" className="h-8 w-8 rounded-lg" />
             <div className="hidden sm:block">
-              <p className="text-sm font-bold leading-tight text-gray-900">Cultiva</p>
-              <p className="text-[9px] font-medium uppercase tracking-widest text-gray-500">
+              <p className="text-sm font-bold leading-tight text-ink">Cultiva</p>
+              <p className="text-[9px] font-medium uppercase tracking-widest text-ink-3">
                 Network
               </p>
             </div>
@@ -39,20 +39,20 @@ export default function PublicProfileShell() {
           <div className="flex items-center gap-2">
             <button
               onClick={handleOpenInApp}
-              className="hidden items-center gap-1.5 rounded-full bg-black px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-gray-800 sm:flex"
+              className="hidden items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-2 sm:flex"
             >
               <IoLogoApple size={14} />
               Open in app
             </button>
             <Link
               to="/signin"
-              className="rounded-full border border-gray-300 px-4 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
+              className="rounded-full border border-line-strong px-4 py-1.5 text-xs font-semibold text-ink-2 transition hover:bg-surface-2"
             >
               Sign in
             </Link>
             <Link
               to="/signup"
-              className="rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-primary-dark"
+              className="rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-on-primary transition hover:bg-primary-dark"
             >
               Sign up
             </Link>
@@ -66,21 +66,21 @@ export default function PublicProfileShell() {
         </div>
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-gray-200 bg-white px-4 py-3 shadow-lg sm:hidden">
+      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-surface px-4 py-3 shadow-lg sm:hidden">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-ink-3">
             Sign up to follow and connect.
           </p>
           <div className="flex items-center gap-2">
             <Link
               to="/signin"
-              className="rounded-full border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-700"
+              className="rounded-full border border-line-strong px-3 py-1.5 text-xs font-semibold text-ink-2"
             >
               Sign in
             </Link>
             <Link
               to="/signup"
-              className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white"
+              className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary"
             >
               Sign up
             </Link>

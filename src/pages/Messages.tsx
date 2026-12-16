@@ -120,30 +120,30 @@ export default function Messages() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-7rem)] overflow-hidden rounded-2xl border border-gray-200 bg-white lg:h-[calc(100vh-3rem)]">
+    <div className="flex h-[calc(100vh-7rem)] overflow-hidden rounded-2xl border border-line bg-surface lg:h-[calc(100vh-3rem)]">
       {/* Conversations List */}
       <div
-        className={`w-full border-r border-gray-200 md:w-80 ${
+        className={`w-full border-r border-line md:w-80 ${
           selectedConvo ? 'hidden md:block' : ''
         }`}
       >
-        <div className="border-b border-gray-200 p-4">
-          <h2 className="text-lg font-bold text-gray-900">Messages</h2>
-          <div className="mt-3 flex items-center gap-2 rounded-xl bg-gray-100 px-3 py-2">
-            <IoSearchOutline size={18} className="text-gray-400" />
+        <div className="border-b border-line p-4">
+          <h2 className="text-lg font-bold text-ink">Messages</h2>
+          <div className="mt-3 flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
+            <IoSearchOutline size={18} className="text-ink-4" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search conversations..."
-              className="flex-1 bg-transparent text-sm outline-none placeholder:text-gray-400"
+              className="flex-1 bg-transparent text-sm outline-none placeholder:text-ink-4"
             />
           </div>
         </div>
 
         <div className="overflow-y-auto">
           {conversations.length === 0 ? (
-            <p className="p-6 text-center text-sm text-gray-400">No conversations yet</p>
+            <p className="p-6 text-center text-sm text-ink-4">No conversations yet</p>
           ) : (
             conversations
               .filter((convo) => {
@@ -159,7 +159,7 @@ export default function Messages() {
                 <button
                   key={convo.id}
                   onClick={() => setSelectedConvo(convo)}
-                  className={`flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-gray-50 ${
+                  className={`flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-surface-2 ${
                     selectedConvo?.id === convo.id ? 'bg-primary/5' : ''
                   }`}
                 >
@@ -171,14 +171,14 @@ export default function Messages() {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
-                      <p className={`truncate text-sm ${isUnread ? 'font-bold' : 'font-medium'} text-gray-900`}>
+                      <p className={`truncate text-sm ${isUnread ? 'font-bold' : 'font-medium'} text-ink`}>
                         {otherUser?.displayName || otherUser?.businessName || 'User'}
                       </p>
-                      <span className="text-xs text-gray-400">
+                      <span className="text-xs text-ink-4">
                         {formatTime(convo.lastMessageTime)}
                       </span>
                     </div>
-                    <p className={`truncate text-xs ${isUnread ? 'font-semibold text-gray-700' : 'text-gray-500'}`}>
+                    <p className={`truncate text-xs ${isUnread ? 'font-semibold text-ink-2' : 'text-ink-3'}`}>
                       {convo.lastMessage}
                     </p>
                   </div>
@@ -195,10 +195,10 @@ export default function Messages() {
         {selectedConvo ? (
           <>
             {/* Chat Header */}
-            <div className="flex items-center gap-3 border-b border-gray-200 px-4 py-3">
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
               <button
                 onClick={() => setSelectedConvo(null)}
-                className="text-gray-500 md:hidden"
+                className="text-ink-3 md:hidden"
               >
                 <IoChevronBackOutline size={24} />
               </button>
@@ -209,7 +209,7 @@ export default function Messages() {
                 }
                 size="sm"
               />
-              <p className="font-semibold text-gray-900">
+              <p className="font-semibold text-ink">
                 {getOtherUser(selectedConvo)?.displayName ||
                   getOtherUser(selectedConvo)?.businessName ||
                   'User'}
@@ -226,12 +226,12 @@ export default function Messages() {
                   <div
                     className={`max-w-[70%] rounded-2xl px-4 py-2 text-sm ${
                       msg.senderId === user?.uid
-                        ? 'bg-primary text-white'
-                        : 'bg-gray-100 text-gray-800'
+                        ? 'bg-primary text-on-primary'
+                        : 'bg-surface-2 text-ink'
                     }`}
                   >
                     <p>{msg.text}</p>
-                    <p className={`mt-1 text-[10px] ${msg.senderId === user?.uid ? 'text-white/60' : 'text-gray-400'}`}>
+                    <p className={`mt-1 text-[10px] ${msg.senderId === user?.uid ? 'text-on-primary/70' : 'text-ink-4'}`}>
                       {formatTime(msg.createdAt)}
                     </p>
                   </div>
@@ -240,20 +240,20 @@ export default function Messages() {
             </div>
 
             {/* Input */}
-            <div className="border-t border-gray-200 p-4">
+            <div className="border-t border-line p-4">
               <div className="flex items-center gap-2">
                 <input
                   type="text"
                   value={messageText}
                   onChange={(e) => setMessageText(e.target.value)}
                   placeholder="Type a message..."
-                  className="flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm outline-none focus:border-primary"
+                  className="flex-1 rounded-full border border-line bg-canvas px-4 py-2.5 text-sm outline-none focus:border-primary"
                   onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
                 />
                 <button
                   onClick={handleSend}
                   disabled={!messageText.trim() || sendingMessage}
-                  className="rounded-full bg-primary p-2.5 text-white transition hover:bg-primary-dark disabled:opacity-50"
+                  className="rounded-full bg-primary p-2.5 text-on-primary transition hover:bg-primary-dark disabled:opacity-50"
                 >
                   <IoSendOutline size={18} />
                 </button>
@@ -262,7 +262,7 @@ export default function Messages() {
           </>
         ) : (
           <div className="flex flex-1 items-center justify-center">
-            <p className="text-sm text-gray-400">Select a conversation to start messaging</p>
+            <p className="text-sm text-ink-4">Select a conversation to start messaging</p>
           </div>
         )}
       </div>

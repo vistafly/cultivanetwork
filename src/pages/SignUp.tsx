@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { IoEyeOffOutline, IoEyeOutline } from 'react-icons/io5'
 import { Link, useNavigate } from 'react-router-dom'
+import AuthLayout, { authButton, AuthError, authInput } from '../components/auth/AuthLayout'
+import { LegalLink } from '../components/common/LegalSheet'
 import { useAuth } from '../contexts/AuthContext'
 
 export default function SignUp() {
@@ -19,7 +21,7 @@ export default function SignUp() {
     setError('')
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match.')
+      setError('The two passwords don’t match.')
       return
     }
 
@@ -29,7 +31,7 @@ export default function SignUp() {
     }
 
     if (!agreedToTerms) {
-      setError('You must agree to the Terms of Service and Privacy Policy.')
+      setError('Agree to the Terms of Service and Privacy Policy to continue.')
       return
     }
 
@@ -43,11 +45,11 @@ export default function SignUp() {
       if (code === 'auth/email-already-in-use') {
         setError('An account with this email already exists.')
       } else if (code === 'auth/weak-password') {
-        setError('Password is too weak. Please use a stronger password.')
+        setError('Choose a stronger password: longer, with numbers or symbols.')
       } else if (code === 'auth/invalid-email') {
-        setError('Please enter a valid email address.')
+        setError('Enter a valid email address.')
       } else {
-        setError('Sign up failed. Please try again.')
+        setError('Sign up didn’t go through. Try again.')
       }
     } finally {
       setLoading(false)
@@ -55,136 +57,105 @@ export default function SignUp() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-black px-4">
-      <div className="w-full max-w-sm">
-        {/* Logo */}
-        <div className="mb-8 text-center">
-          <img
-            src="/images/logo.png"
-            alt="CultivaNetwork"
-            className="mx-auto mb-4 h-20 w-20 rounded-2xl border border-white/10"
+    <AuthLayout
+      title="Join Cultiva"
+      subtitle="Create your account. You’ll set up your profile next."
+      footer={
+        <>
+          Already have an account?{' '}
+          <Link to="/signin" className="font-medium text-ink underline-offset-4 transition hover:text-primary hover:underline">
+            Sign in
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <AuthError message={error} />
+
+        <div>
+          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink-2">
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            autoComplete="email"
+            className={authInput}
+            placeholder="you@example.com"
           />
-          <h1 className="text-2xl font-bold text-white">Create Account</h1>
-          <p className="mt-1 text-sm text-gray-500">Join CultivaNetwork</p>
         </div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {error && (
-            <div className="rounded-lg border border-red-900 bg-red-950 px-4 py-3 text-sm text-red-400">
-              {error}
-            </div>
-          )}
-
-          <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-400">
-              Email
-            </label>
+        <div>
+          <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-ink-2">
+            Password
+          </label>
+          <div className="relative">
             <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              autoComplete="email"
-              className="w-full rounded-xl border border-gray-800 bg-gray-950 px-4 py-3 text-white placeholder-gray-600 outline-none transition focus:border-primary"
-              placeholder="you@example.com"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="password" className="mb-1 block text-sm font-medium text-gray-400">
-              Password
-            </label>
-            <div className="relative">
-              <input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                autoComplete="new-password"
-                className="w-full rounded-xl border border-gray-800 bg-gray-950 px-4 py-3 pr-12 text-white placeholder-gray-600 outline-none transition focus:border-primary"
-                placeholder="Minimum 8 characters"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-gray-300"
-              >
-                {showPassword ? <IoEyeOffOutline size={20} /> : <IoEyeOutline size={20} />}
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="confirmPassword"
-              className="mb-1 block text-sm font-medium text-gray-400"
-            >
-              Confirm Password
-            </label>
-            <input
-              id="confirmPassword"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="new-password"
-              className="w-full rounded-xl border border-gray-800 bg-gray-950 px-4 py-3 text-white placeholder-gray-600 outline-none transition focus:border-primary"
-              placeholder="Confirm your password"
+              className={`${authInput} pr-12`}
+              placeholder="At least 8 characters"
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-3 transition hover:text-ink"
+            >
+              {showPassword ? <IoEyeOffOutline size={20} /> : <IoEyeOutline size={20} />}
+            </button>
           </div>
+        </div>
 
-          <label className="flex items-start gap-3 text-sm">
-            <input
-              type="checkbox"
-              checked={agreedToTerms}
-              onChange={(e) => setAgreedToTerms(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-gray-700 bg-gray-950 accent-primary"
-            />
-            <span className="text-gray-500">
-              I agree to the{' '}
-              <a
-                href="/terms-of-service.html"
-                target="_blank"
-                className="text-white underline hover:text-primary"
-              >
-                Terms of Service
-              </a>{' '}
-              and{' '}
-              <a
-                href="/privacy-policy.html"
-                target="_blank"
-                className="text-white underline hover:text-primary"
-              >
-                Privacy Policy
-              </a>
-            </span>
+        <div>
+          <label htmlFor="confirmPassword" className="mb-1.5 block text-sm font-medium text-ink-2">
+            Confirm password
           </label>
+          <input
+            id="confirmPassword"
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            required
+            autoComplete="new-password"
+            className={authInput}
+          />
+        </div>
 
-          <button
-            type="submit"
-            disabled={loading || !email || !password || !confirmPassword || !agreedToTerms}
-            className="w-full rounded-xl bg-white py-3 text-base font-semibold text-black transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {loading ? 'Creating account...' : 'Create Account'}
-          </button>
-        </form>
+        <label className="flex items-start gap-3 pt-1 text-sm">
+          <input
+            type="checkbox"
+            checked={agreedToTerms}
+            onChange={(e) => setAgreedToTerms(e.target.checked)}
+            className="mt-0.5 h-4 w-4 rounded accent-primary"
+          />
+          <span className="text-ink-3">
+            I agree to the{' '}
+            <LegalLink doc="terms" className="text-ink underline underline-offset-4 hover:text-primary">
+              Terms of Service
+            </LegalLink>{' '}
+            and{' '}
+            <LegalLink doc="privacy" className="text-ink underline underline-offset-4 hover:text-primary">
+              Privacy Policy
+            </LegalLink>
+          </span>
+        </label>
 
-        <p className="mt-6 text-center text-sm text-gray-500">
-          Already have an account?{' '}
-          <Link to="/signin" className="font-medium text-white transition hover:text-primary">
-            Sign In
-          </Link>
-        </p>
-
-        <p className="mt-4 text-center">
-          <Link to="/" className="text-sm text-gray-600 transition hover:text-gray-400">
-            &larr; Back to home
-          </Link>
-        </p>
-      </div>
-    </div>
+        <button
+          type="submit"
+          disabled={loading || !email || !password || !confirmPassword || !agreedToTerms}
+          className={`${authButton} mt-2`}
+        >
+          {loading ? 'Creating your account…' : 'Create account'}
+        </button>
+      </form>
+    </AuthLayout>
   )
 }

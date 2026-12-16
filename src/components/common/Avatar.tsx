@@ -26,7 +26,7 @@ export default function Avatar({ src, alt = 'User', size = 'md', className = '' 
     return (
       <IoPersonCircleOutline
         size={iconSizes[size]}
-        className={`text-gray-400 ${className}`}
+        className={`text-ink-4 ${className}`}
       />
     )
   }

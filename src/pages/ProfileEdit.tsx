@@ -76,14 +76,14 @@ export default function ProfileEdit() {
       <div className="mb-6 flex items-center gap-3">
         <button
           onClick={() => navigate(-1)}
-          className="rounded-lg p-1.5 text-gray-500 transition hover:bg-gray-100"
+          className="rounded-lg p-1.5 text-ink-3 transition hover:bg-surface-2"
         >
           <IoArrowBackOutline size={22} />
         </button>
-        <h1 className="text-xl font-bold text-gray-900">Edit Profile</h1>
+        <h1 className="text-xl font-bold text-ink">Edit Profile</h1>
       </div>
 
-      <div className="rounded-2xl border border-gray-200 bg-white p-6">
+      <div className="rounded-2xl border border-line bg-surface p-6">
         {/* Profile Image */}
         <div className="mb-6 flex flex-col items-center">
           <div className="relative">
@@ -95,7 +95,7 @@ export default function ProfileEdit() {
               }
               size="xl"
             />
-            <label className="absolute bottom-0 right-0 cursor-pointer rounded-full bg-primary p-1.5 text-white shadow-lg">
+            <label className="absolute bottom-0 right-0 cursor-pointer rounded-full bg-primary p-1.5 text-on-primary shadow-lg">
               <IoImageOutline size={16} />
               <input
                 type="file"
@@ -110,7 +110,7 @@ export default function ProfileEdit() {
         {/* Form */}
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Account Type</label>
+            <label className="mb-1 block text-sm font-medium text-ink-2">Account Type</label>
             <div className="flex gap-3">
               {(['individual', 'business'] as const).map((type) => (
                 <button
@@ -118,8 +118,8 @@ export default function ProfileEdit() {
                   onClick={() => setBusinessType(type)}
                   className={`flex-1 rounded-xl py-2 text-sm font-medium transition ${
                     businessType === type
-                      ? 'bg-primary text-white'
-                      : 'border border-gray-200 text-gray-600'
+                      ? 'bg-primary text-on-primary'
+                      : 'border border-line text-ink-3'
                   }`}
                 >
                   {type === 'individual' ? 'Individual' : 'Business'}
@@ -129,80 +129,80 @@ export default function ProfileEdit() {
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Display Name</label>
+            <label className="mb-1 block text-sm font-medium text-ink-2">Display Name</label>
             <input
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+              className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
             />
           </div>
 
           {businessType === 'business' && (
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">
+              <label className="mb-1 block text-sm font-medium text-ink-2">
                 Business Name
               </label>
               <input
                 type="text"
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
               />
             </div>
           )}
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Bio</label>
+            <label className="mb-1 block text-sm font-medium text-ink-2">Bio</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              className="w-full resize-none rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+              className="w-full resize-none rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Category</label>
+            <label className="mb-1 block text-sm font-medium text-ink-2">Category</label>
             <input
               type="text"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              placeholder="e.g., Agriculture, Horticulture"
-              className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+              placeholder="e.g., Construction, Food Services"
+              className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
             />
           </div>
 
-          <div className="border-t border-gray-100 pt-4">
-            <h3 className="mb-3 text-sm font-semibold text-gray-700">Contact Information</h3>
+          <div className="border-t border-line pt-4">
+            <h3 className="mb-3 text-sm font-semibold text-ink-2">Contact Information</h3>
             <div className="space-y-3">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Contact email"
-                className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
               />
               <input
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Phone number"
-                className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
               />
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Address"
-                className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
               />
               <input
                 type="url"
                 value={website}
                 onChange={(e) => setWebsite(e.target.value)}
                 placeholder="Website"
-                className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -211,7 +211,7 @@ export default function ProfileEdit() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="mt-6 w-full rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:bg-primary-dark disabled:opacity-50"
+          className="mt-6 w-full rounded-xl bg-primary py-3 text-sm font-semibold text-on-primary transition hover:bg-primary-dark disabled:opacity-50"
         >
           {saving ? 'Saving...' : 'Save Changes'}
         </button>

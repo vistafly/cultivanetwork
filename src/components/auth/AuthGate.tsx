@@ -7,10 +7,10 @@ export default function AuthGate() {
 
   if (isLoading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-white">
+      <div className="flex h-screen items-center justify-center bg-surface">
         <div className="text-center">
           <LoadingSpinner size="lg" />
-          <p className="mt-4 text-sm text-gray-500">Loading...</p>
+          <p className="mt-4 text-sm text-ink-3">Loading...</p>
         </div>
       </div>
     )

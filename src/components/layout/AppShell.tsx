@@ -3,10 +3,11 @@ import Sidebar, { MobileNav } from './Sidebar'
 
 export default function AppShell() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-canvas text-ink">
       <Sidebar />
-      <main className="pb-16 lg:ml-64 lg:pb-0">
-        <div className="mx-auto max-w-4xl px-4 py-6">
+      {/* bottom room on mobile for the floating pill */}
+      <main className="pb-28 lg:ml-64 lg:pb-0">
+        <div className="mx-auto max-w-4xl px-4 py-6 lg:px-8 lg:py-10">
           <Outlet />
         </div>
       </main>

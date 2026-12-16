@@ -8,7 +8,7 @@ export default function PublicOrPrivateShell() {
 
   if (isLoading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-white">
+      <div className="flex h-screen items-center justify-center bg-surface">
         <LoadingSpinner size="lg" />
       </div>
     )

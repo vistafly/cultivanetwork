@@ -62,9 +62,9 @@ export default function Discover() {
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, i) =>
       i < Math.round(rating) ? (
-        <IoStar key={i} size={12} className="text-yellow-500" />
+        <IoStar key={i} size={12} className="text-warning" />
       ) : (
-        <IoStarOutline key={i} size={12} className="text-gray-300" />
+        <IoStarOutline key={i} size={12} className="text-ink-4" />
       )
     )
   }
@@ -79,18 +79,18 @@ export default function Discover() {
 
   return (
     <div>
-      <h1 className="mb-6 text-xl font-bold text-gray-900">Discover</h1>
+      <h1 className="mb-6 text-xl font-bold text-ink">Discover</h1>
 
       {/* Search + Filters */}
       <div className="mb-6 space-y-3">
-        <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5">
-          <IoSearchOutline size={20} className="text-gray-400" />
+        <div className="flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5">
+          <IoSearchOutline size={20} className="text-ink-4" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search businesses, services, categories..."
-            className="flex-1 text-sm outline-none placeholder:text-gray-400"
+            className="flex-1 text-sm outline-none placeholder:text-ink-4"
           />
         </div>
 
@@ -99,8 +99,8 @@ export default function Discover() {
             onClick={() => setSelectedIndustry('')}
             className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
               !selectedIndustry
-                ? 'bg-primary text-white'
-                : 'border border-gray-200 text-gray-600 hover:border-gray-300'
+                ? 'bg-primary text-on-primary'
+                : 'border border-line text-ink-3 hover:border-line-strong'
             }`}
           >
             All
@@ -111,8 +111,8 @@ export default function Discover() {
               onClick={() => setSelectedIndustry(industry === selectedIndustry ? '' : industry)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 selectedIndustry === industry
-                  ? 'bg-primary text-white'
-                  : 'border border-gray-200 text-gray-600 hover:border-gray-300'
+                  ? 'bg-primary text-on-primary'
+                  : 'border border-line text-ink-3 hover:border-line-strong'
               }`}
             >
               {industry}
@@ -123,14 +123,14 @@ export default function Discover() {
 
       {/* Results */}
       {filteredBusinesses.length === 0 ? (
-        <p className="py-16 text-center text-sm text-gray-400">No businesses found</p>
+        <p className="py-16 text-center text-sm text-ink-4">No businesses found</p>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filteredBusinesses.map((business) => (
             <Link
               key={business.uid}
               to={`/profile/${business.uid}`}
-              className="rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-gray-300 hover:shadow-sm"
+              className="rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong hover:shadow-sm"
             >
               <div className="flex items-start gap-3">
                 <Avatar
@@ -138,14 +138,14 @@ export default function Discover() {
                   size="lg"
                 />
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-bold text-gray-900">
+                  <h3 className="truncate text-sm font-bold text-ink">
                     {business.displayName || business.businessName}
                   </h3>
                   {business.category && (
                     <p className="text-xs text-primary">{business.category}</p>
                   )}
                   {business.contactInfo?.address && (
-                    <p className="mt-1 flex items-center gap-1 truncate text-xs text-gray-500">
+                    <p className="mt-1 flex items-center gap-1 truncate text-xs text-ink-3">
                       <IoLocationOutline size={12} />
                       {business.contactInfo.address}
                     </p>
@@ -153,7 +153,7 @@ export default function Discover() {
                   {business.averageRating !== undefined && business.averageRating > 0 && (
                     <div className="mt-1 flex items-center gap-1">
                       {renderStars(business.averageRating)}
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-ink-3">
                         ({business.totalReviews || 0})
                       </span>
                     </div>
@@ -161,7 +161,7 @@ export default function Discover() {
                 </div>
               </div>
               {business.description && (
-                <p className="mt-2 line-clamp-2 text-xs text-gray-500">{business.description}</p>
+                <p className="mt-2 line-clamp-2 text-xs text-ink-3">{business.description}</p>
               )}
             </Link>
           ))}

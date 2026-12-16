@@ -105,7 +105,7 @@ export default function Profile() {
   if (!profile) {
     return (
       <div className="py-20 text-center">
-        <p className="text-lg text-gray-500">Profile not found</p>
+        <p className="text-lg text-ink-3">Profile not found</p>
       </div>
     )
   }
@@ -124,10 +124,10 @@ export default function Profile() {
       </div>
 
       {/* Profile Header */}
-      <div className="relative rounded-b-2xl border border-t-0 border-gray-200 bg-white px-6 pb-6">
+      <div className="relative rounded-b-2xl border border-t-0 border-line bg-surface px-6 pb-6">
         {/* Avatar */}
         <div className="-mt-12 mb-4 flex items-end justify-between">
-          <div className="rounded-full border-4 border-white">
+          <div className="rounded-full border-4 border-canvas">
             <Avatar
               src={profile.profileImages?.profilePicture || profile.profileImages?.logo}
               size="xl"
@@ -137,7 +137,7 @@ export default function Profile() {
           {isOwnProfile ? (
             <Link
               to="/profile/edit"
-              className="flex items-center gap-1.5 rounded-full border border-gray-300 px-4 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+              className="flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-1.5 text-sm font-medium text-ink-2 transition hover:bg-surface-2"
             >
               <IoCreateOutline size={16} />
               Edit Profile
@@ -148,8 +148,8 @@ export default function Profile() {
               disabled={followLoading}
               className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition ${
                 followStatus === 'connected'
-                  ? 'border border-gray-300 text-gray-700 hover:border-red-300 hover:text-red-600'
-                  : 'bg-primary text-white hover:bg-primary-dark'
+                  ? 'border border-line-strong text-ink-2 hover:border-danger/50 hover:text-danger'
+                  : 'bg-primary text-on-primary hover:bg-primary-dark'
               }`}
             >
               {followStatus === 'connected' ? (
@@ -170,13 +170,13 @@ export default function Profile() {
         {/* Name + Info */}
         <div className="mb-4">
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold text-gray-900">
+            <h1 className="text-xl font-bold text-ink">
               {profile.displayName || profile.businessName}
             </h1>
             {profile.verified && <IoCheckmarkCircle size={20} className="text-primary" />}
           </div>
           {profile.businessName && profile.displayName && (
-            <p className="text-sm text-gray-500">{profile.businessName}</p>
+            <p className="text-sm text-ink-3">{profile.businessName}</p>
           )}
           {profile.category && (
             <p className="mt-0.5 text-sm text-primary">{profile.category}</p>
@@ -185,35 +185,35 @@ export default function Profile() {
 
         {/* Bio */}
         {profile.description && (
-          <p className="mb-4 text-sm text-gray-700">{profile.description}</p>
+          <p className="mb-4 text-sm text-ink-2">{profile.description}</p>
         )}
 
         {/* Stats */}
         <div className="mb-4 flex items-center gap-6">
           <div className="text-center">
-            <p className="text-lg font-bold text-gray-900">{posts.length}</p>
-            <p className="text-xs text-gray-500">Posts</p>
+            <p className="text-lg font-bold text-ink">{posts.length}</p>
+            <p className="text-xs text-ink-3">Posts</p>
           </div>
           <div className="text-center">
-            <p className="text-lg font-bold text-gray-900">{profile.followerCount || 0}</p>
-            <p className="text-xs text-gray-500">Followers</p>
+            <p className="text-lg font-bold text-ink">{profile.followerCount || 0}</p>
+            <p className="text-xs text-ink-3">Followers</p>
           </div>
           <div className="text-center">
-            <p className="text-lg font-bold text-gray-900">{profile.followingCount || 0}</p>
-            <p className="text-xs text-gray-500">Following</p>
+            <p className="text-lg font-bold text-ink">{profile.followingCount || 0}</p>
+            <p className="text-xs text-ink-3">Following</p>
           </div>
           {profile.averageRating !== undefined && profile.averageRating > 0 && (
             <div className="text-center">
-              <p className="text-lg font-bold text-gray-900">
+              <p className="text-lg font-bold text-ink">
                 {profile.averageRating.toFixed(1)}
               </p>
-              <p className="text-xs text-gray-500">Rating</p>
+              <p className="text-xs text-ink-3">Rating</p>
             </div>
           )}
         </div>
 
         {/* Contact Info */}
-        <div className="flex flex-wrap gap-3 text-xs text-gray-500">
+        <div className="flex flex-wrap gap-3 text-xs text-ink-3">
           {profile.contactInfo?.address && (
             <span className="flex items-center gap-1">
               <IoLocationOutline size={14} />
@@ -238,12 +238,12 @@ export default function Profile() {
       {/* Posts Grid */}
       <div className="mt-6">
         <div className="mb-4 flex items-center gap-2">
-          <IoGridOutline size={18} className="text-gray-500" />
-          <h2 className="text-sm font-semibold text-gray-700">Posts</h2>
+          <IoGridOutline size={18} className="text-ink-3" />
+          <h2 className="text-sm font-semibold text-ink-2">Posts</h2>
         </div>
 
         {posts.length === 0 ? (
-          <p className="py-8 text-center text-sm text-gray-400">No posts yet</p>
+          <p className="py-8 text-center text-sm text-ink-4">No posts yet</p>
         ) : (
           <div className="grid grid-cols-3 gap-1 rounded-xl overflow-hidden">
             {posts.map((post) => (
@@ -251,7 +251,7 @@ export default function Profile() {
                 key={post.id}
                 type="button"
                 onClick={handlePostClick}
-                className="aspect-square bg-gray-100 transition hover:opacity-90"
+                className="aspect-square bg-surface-2 transition hover:opacity-90"
               >
                 {post.mediaUrl || post.mediaUrls?.[0] ? (
                   <img
@@ -262,7 +262,7 @@ export default function Profile() {
                   />
                 ) : (
                   <div className="flex h-full items-center justify-center p-2">
-                    <p className="line-clamp-4 text-xs text-gray-500">{post.content}</p>
+                    <p className="line-clamp-4 text-xs text-ink-3">{post.content}</p>
                   </div>
                 )}
               </button>

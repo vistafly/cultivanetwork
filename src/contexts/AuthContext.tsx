@@ -31,17 +31,12 @@ export interface AuthContextType {
   isNewUser: boolean
   accounts: StoredAccount[]
   activeAccountId: string | null
-  rememberedAccountIds: string[]
   signIn: (email: string, password: string) => Promise<void>
   signUp: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
   addAccount: (email: string, password: string) => Promise<void>
   switchAccount: (email: string, password: string) => Promise<void>
-  quickSwitchAccount: (accountId: string) => Promise<void>
   removeAccount: (accountId: string) => Promise<void>
-  rememberLogin: (uid: string, email: string, password: string) => Promise<void>
-  forgetLogin: (uid: string) => Promise<void>
-  isLoginRemembered: (uid: string) => boolean
   refreshUserProfile: () => Promise<void>
   updateProfile: (updates: Partial<UserProfile>) => Promise<void>
 }
@@ -56,45 +51,23 @@ export function useAuth(): AuthContextType {
   return context
 }
 
-// Web-based credential storage (replaces expo-secure-store)
-const credentialStorage = {
-  saveCredentials: (uid: string, email: string, password: string) => {
-    try {
-      const creds = JSON.stringify({ email, password })
-      localStorage.setItem(`@CultivateApp:creds:${uid}`, btoa(creds))
-      const list = JSON.parse(localStorage.getItem('@CultivateApp:rememberedList') || '[]')
-      if (!list.includes(uid)) {
-        list.push(uid)
-        localStorage.setItem('@CultivateApp:rememberedList', JSON.stringify(list))
-      }
-    } catch (e) {
-      if (__DEV__) console.error('Error saving credentials:', e)
+// Passwords are never stored in the browser: a browser has no secure store, and localStorage is readable by any
+// script on the page. Switching accounts asks for the password each time. Earlier versions of this file saved
+// passwords (base64 only) under these keys; they are removed from the browser on load.
+const LEGACY_CREDS_PREFIX = '@CultivateApp:creds:'
+const LEGACY_REMEMBERED_LIST = '@CultivateApp:rememberedList'
+
+const purgeLegacyCredentials = () => {
+  try {
+    const stale: string[] = []
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i)
+      if (key && (key.startsWith(LEGACY_CREDS_PREFIX) || key === LEGACY_REMEMBERED_LIST)) stale.push(key)
     }
-  },
-  getCredentials: (uid: string): { email: string; password: string } | null => {
-    try {
-      const encoded = localStorage.getItem(`@CultivateApp:creds:${uid}`)
-      if (!encoded) return null
-      return JSON.parse(atob(encoded))
-    } catch {
-      return null
-    }
-  },
-  forgetCredentials: (uid: string) => {
-    localStorage.removeItem(`@CultivateApp:creds:${uid}`)
-    const list = JSON.parse(localStorage.getItem('@CultivateApp:rememberedList') || '[]')
-    localStorage.setItem(
-      '@CultivateApp:rememberedList',
-      JSON.stringify(list.filter((id: string) => id !== uid))
-    )
-  },
-  getRememberedList: (): string[] => {
-    try {
-      return JSON.parse(localStorage.getItem('@CultivateApp:rememberedList') || '[]')
-    } catch {
-      return []
-    }
-  },
+    stale.forEach((key) => localStorage.removeItem(key))
+  } catch {
+    // storage unavailable (private mode, blocked): nothing stored to remove
+  }
 }
 
 const ACCOUNTS_STORAGE_KEY = '@CultivateApp:multiAccounts'
@@ -103,7 +76,6 @@ const ACTIVE_ACCOUNT_KEY = '@CultivateApp:activeMultiAccount'
 export function AuthProvider({ children }: { children: React.ReactNode }): React.JSX.Element {
   const [accounts, setAccounts] = useState<StoredAccount[]>([])
   const [activeAccountId, setActiveAccountId] = useState<string | null>(null)
-  const [rememberedAccountIds, setRememberedAccountIds] = useState<string[]>([])
   const [user, setUser] = useState<User | null>(null)
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -123,8 +95,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   )
 
   useEffect(() => {
+    purgeLegacyCredentials()
     loadStoredAccounts()
-    setRememberedAccountIds(credentialStorage.getRememberedList())
   }, [])
 
   useEffect(() => {
@@ -195,6 +167,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         const storedAccounts = JSON.parse(storedAccountsJson)
         const formattedAccounts = storedAccounts.map((acc: any) => ({
           ...acc,
+          profile: null,
           lastActiveAt: new Date(acc.lastActiveAt),
         }))
         setAccounts(formattedAccounts)
@@ -210,8 +183,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
 
   const saveAccountsToStorage = (accountsToSave: StoredAccount[], activeId?: string) => {
     try {
+      // the account list only: the full profile (contact details) stays in memory, not in the browser's storage
       const accountsToStore = accountsToSave.map((acc) => ({
         ...acc,
+        profile: null,
         lastActiveAt: acc.lastActiveAt.toISOString(),
       }))
       localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accountsToStore))
@@ -390,8 +365,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         const updatedAccounts = accounts.filter((acc) => acc.uid !== accountId)
         setAccounts(updatedAccounts)
         saveAccountsToStorage(updatedAccounts)
-        credentialStorage.forgetCredentials(accountId)
-        setRememberedAccountIds((prev) => prev.filter((id) => id !== accountId))
 
         if (activeAccountId === accountId && user?.uid === accountId) {
           await handleSignOut()
@@ -428,44 +401,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     [user, userProfile]
   )
 
-  const quickSwitchAccount = useCallback(
-    async (accountId: string) => {
-      try {
-        const targetAccount = accounts.find((acc) => acc.uid === accountId)
-        if (!targetAccount) throw new Error('Account not found')
-
-        const creds = credentialStorage.getCredentials(accountId)
-        if (!creds) throw new Error('No saved credentials found')
-
-        isSwitchingRef.current = true
-        setIsSwitching(true)
-
-        await teardownPresence()
-        await signInWithEmailAndPassword(auth, creds.email, creds.password)
-      } catch (error) {
-        isSwitchingRef.current = false
-        setIsSwitching(false)
-        throw error
-      }
-    },
-    [accounts]
-  )
-
-  const rememberLogin = useCallback(async (uid: string, email: string, password: string) => {
-    credentialStorage.saveCredentials(uid, email, password)
-    setRememberedAccountIds((prev) => (prev.includes(uid) ? prev : [...prev, uid]))
-  }, [])
-
-  const forgetLogin = useCallback(async (uid: string) => {
-    credentialStorage.forgetCredentials(uid)
-    setRememberedAccountIds((prev) => prev.filter((id) => id !== uid))
-  }, [])
-
-  const isLoginRemembered = useCallback(
-    (uid: string) => rememberedAccountIds.includes(uid),
-    [rememberedAccountIds]
-  )
-
   const contextValue: AuthContextType = useMemo(
     () => ({
       user,
@@ -476,17 +411,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       isNewUser,
       accounts,
       activeAccountId,
-      rememberedAccountIds,
       signIn: handleSignIn,
       signUp: handleSignUp,
       signOut: handleSignOut,
       addAccount,
       switchAccount,
-      quickSwitchAccount,
       removeAccount,
-      rememberLogin,
-      forgetLogin,
-      isLoginRemembered,
       refreshUserProfile,
       updateProfile,
     }),
@@ -500,17 +430,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       isNewUser,
       accounts,
       activeAccountId,
-      rememberedAccountIds,
       handleSignIn,
       handleSignUp,
       handleSignOut,
       addAccount,
       switchAccount,
-      quickSwitchAccount,
       removeAccount,
-      rememberLogin,
-      forgetLogin,
-      isLoginRemembered,
       refreshUserProfile,
       updateProfile,
     ]

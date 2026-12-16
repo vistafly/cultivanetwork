@@ -47,11 +47,11 @@ function CreateServiceModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-2xl bg-surface p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-gray-900">Add Service</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
+          <h2 className="text-lg font-bold text-ink">Add Service</h2>
+          <button onClick={onClose} className="text-ink-4 hover:text-ink-2">
             <IoCloseOutline size={24} />
           </button>
         </div>
@@ -62,35 +62,35 @@ function CreateServiceModal({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Service name"
-            className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+            className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
           />
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Description"
             rows={3}
-            className="w-full resize-none rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+            className="w-full resize-none rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
           />
           <input
             type="text"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             placeholder="Price (e.g., $50/hour)"
-            className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+            className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
           />
           <input
             type="text"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             placeholder="Category"
-            className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+            className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
           />
         </div>
 
         <button
           onClick={handleCreate}
           disabled={!name.trim() || creating}
-          className="mt-4 w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark disabled:opacity-50"
+          className="mt-4 w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-on-primary transition hover:bg-primary-dark disabled:opacity-50"
         >
           {creating ? 'Creating...' : 'Add Service'}
         </button>
@@ -143,14 +143,14 @@ export default function Manage() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Manage</h1>
-          <p className="text-sm text-gray-500">
+          <h1 className="text-xl font-bold text-ink">Manage</h1>
+          <p className="text-sm text-ink-3">
             {userProfile?.businessName || 'Your'} services and dashboard
           </p>
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-dark"
+          className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary transition hover:bg-primary-dark"
         >
           <IoAddOutline size={18} />
           Add Service
@@ -158,16 +158,16 @@ export default function Manage() {
       </div>
 
       {services.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-gray-300 py-16 text-center">
-          <p className="text-sm text-gray-400">No services yet</p>
-          <p className="mt-1 text-xs text-gray-400">Add your first service to get started</p>
+        <div className="rounded-2xl border border-dashed border-line-strong py-16 text-center">
+          <p className="text-sm text-ink-4">No services yet</p>
+          <p className="mt-1 text-xs text-ink-4">Add your first service to get started</p>
         </div>
       ) : (
         <div className="space-y-3">
           {services.map((service) => (
             <div
               key={service.id}
-              className="flex items-center justify-between rounded-2xl border border-gray-200 bg-white p-4"
+              className="flex items-center justify-between rounded-2xl border border-line bg-surface p-4"
             >
               <div className="flex items-center gap-4">
                 {service.imageUrl ? (
@@ -182,10 +182,10 @@ export default function Manage() {
                   </div>
                 )}
                 <div>
-                  <h3 className="font-semibold text-gray-900">{service.name}</h3>
+                  <h3 className="font-semibold text-ink">{service.name}</h3>
                   {service.price && <p className="text-sm text-primary font-medium">{service.price}</p>}
                   {service.description && (
-                    <p className="mt-0.5 line-clamp-1 text-xs text-gray-500">
+                    <p className="mt-0.5 line-clamp-1 text-xs text-ink-3">
                       {service.description}
                     </p>
                   )}
@@ -194,13 +194,13 @@ export default function Manage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => alert('Edit service coming soon')}
-                  className="rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600"
+                  className="rounded-lg p-2 text-ink-4 transition hover:bg-surface-2 hover:text-ink-2"
                 >
                   <IoCreateOutline size={18} />
                 </button>
                 <button
                   onClick={() => service.id && handleDelete(service.id)}
-                  className="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-500"
+                  className="rounded-lg p-2 text-ink-4 transition hover:bg-danger-soft hover:text-danger"
                 >
                   <IoTrashOutline size={18} />
                 </button>

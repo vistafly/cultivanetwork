@@ -41,7 +41,7 @@ function EventCard({ event, currentUserId }: { event: EventData; currentUserId: 
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden transition hover:border-gray-300">
+    <div className="rounded-2xl border border-line bg-surface overflow-hidden transition hover:border-line-strong">
       {event.coverImageUrl && (
         <img
           src={event.coverImageUrl}
@@ -55,21 +55,21 @@ function EventCard({ event, currentUserId }: { event: EventData; currentUserId: 
           <IoCalendarOutline size={14} />
           {formatDate(event.startDate)}
           {event.startDate && (
-            <span className="flex items-center gap-1 text-gray-400">
+            <span className="flex items-center gap-1 text-ink-4">
               <IoTimeOutline size={12} />
               {formatTime(event.startDate)}
             </span>
           )}
         </div>
 
-        <h3 className="mb-1 text-base font-bold text-gray-900">{event.title}</h3>
+        <h3 className="mb-1 text-base font-bold text-ink">{event.title}</h3>
 
         {event.description && (
-          <p className="mb-3 line-clamp-2 text-sm text-gray-600">{event.description}</p>
+          <p className="mb-3 line-clamp-2 text-sm text-ink-3">{event.description}</p>
         )}
 
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3 text-xs text-gray-500">
+          <div className="flex items-center gap-3 text-xs text-ink-3">
             {event.location && (
               <span className="flex items-center gap-1">
                 <IoLocationOutline size={14} />
@@ -86,8 +86,8 @@ function EventCard({ event, currentUserId }: { event: EventData; currentUserId: 
             onClick={handleRSVP}
             className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
               isAttending
-                ? 'border border-gray-300 text-gray-700 hover:border-red-300 hover:text-red-600'
-                : 'bg-primary text-white hover:bg-primary-dark'
+                ? 'border border-line-strong text-ink-2 hover:border-danger/50 hover:text-danger'
+                : 'bg-primary text-on-primary hover:bg-primary-dark'
             }`}
           >
             {isAttending ? 'Cancel RSVP' : 'RSVP'}
@@ -130,11 +130,11 @@ function CreateEventModal({ onClose, onCreated }: { onClose: () => void; onCreat
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-2xl bg-surface p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-gray-900">Create Event</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
+          <h2 className="text-lg font-bold text-ink">Create Event</h2>
+          <button onClick={onClose} className="text-ink-4 hover:text-ink-2">
             <IoCloseOutline size={24} />
           </button>
         </div>
@@ -145,39 +145,39 @@ function CreateEventModal({ onClose, onCreated }: { onClose: () => void; onCreat
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Event title"
-            className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+            className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
           />
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Description"
             rows={3}
-            className="w-full resize-none rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+            className="w-full resize-none rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
           />
           <input
             type="text"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="Location"
-            className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary"
+            className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-primary"
           />
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs text-gray-500">Start</label>
+              <label className="mb-1 block text-xs text-ink-3">Start</label>
               <input
                 type="datetime-local"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-primary"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-gray-500">End</label>
+              <label className="mb-1 block text-xs text-ink-3">End</label>
               <input
                 type="datetime-local"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -186,7 +186,7 @@ function CreateEventModal({ onClose, onCreated }: { onClose: () => void; onCreat
         <button
           onClick={handleCreate}
           disabled={!title.trim() || creating}
-          className="mt-4 w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark disabled:opacity-50"
+          className="mt-4 w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-on-primary transition hover:bg-primary-dark disabled:opacity-50"
         >
           {creating ? 'Creating...' : 'Create Event'}
         </button>
@@ -229,10 +229,10 @@ export default function Events() {
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-xl font-bold text-gray-900">Events</h1>
+        <h1 className="text-xl font-bold text-ink">Events</h1>
         <button
           onClick={() => setShowCreate(true)}
-          className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-dark"
+          className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary transition hover:bg-primary-dark"
         >
           <IoAddOutline size={18} />
           Create Event
@@ -240,7 +240,7 @@ export default function Events() {
       </div>
 
       {events.length === 0 ? (
-        <p className="py-16 text-center text-sm text-gray-400">No events yet</p>
+        <p className="py-16 text-center text-sm text-ink-4">No events yet</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {events.map((event) => (

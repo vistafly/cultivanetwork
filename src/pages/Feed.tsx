@@ -84,7 +84,7 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
   }
 
   return (
-    <article className="rounded-2xl border border-gray-200 bg-white">
+    <article className="rounded-2xl border border-line bg-surface">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3">
         <Link to={`/profile/${post.authorId}`} className="flex items-center gap-3">
@@ -93,13 +93,13 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
             size="md"
           />
           <div>
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-sm font-semibold text-ink">
               {authorProfile?.displayName || authorProfile?.businessName || 'User'}
             </p>
-            <p className="text-xs text-gray-500">{timeAgo(post.createdAt)}</p>
+            <p className="text-xs text-ink-3">{timeAgo(post.createdAt)}</p>
           </div>
         </Link>
-        <button className="p-1 text-gray-400 hover:text-gray-600">
+        <button className="p-1 text-ink-4 hover:text-ink-2">
           <IoEllipsisHorizontal size={20} />
         </button>
       </div>
@@ -107,18 +107,18 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
       {/* Content */}
       {post.content && (
         <div className="px-4 pb-3">
-          <p className="whitespace-pre-wrap text-sm text-gray-800">{post.content}</p>
+          <p className="whitespace-pre-wrap text-sm text-ink">{post.content}</p>
         </div>
       )}
 
       {/* Media */}
       {(post.mediaUrl || (post.mediaUrls && post.mediaUrls.length > 0)) && (
-        <div className="border-t border-b border-gray-100">
+        <div className="border-t border-b border-line">
           {post.type === 'video' ? (
             <video
               src={post.mediaUrl || post.mediaUrls?.[0]}
               controls
-              className="w-full max-h-125 object-contain bg-black"
+              className="w-full max-h-125 object-contain bg-canvas"
             />
           ) : (
             <img
@@ -136,18 +136,18 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
         <div className="flex items-center gap-4">
           <button onClick={handleLike} className="flex items-center gap-1.5 transition hover:scale-105">
             {isLiked ? (
-              <IoHeart size={22} className="text-red-500" />
+              <IoHeart size={22} className="text-danger" />
             ) : (
-              <IoHeartOutline size={22} className="text-gray-600" />
+              <IoHeartOutline size={22} className="text-ink-3" />
             )}
             {likeCount > 0 && (
-              <span className="text-xs font-medium text-gray-600">{likeCount}</span>
+              <span className="text-xs font-medium text-ink-3">{likeCount}</span>
             )}
           </button>
 
           <button
             onClick={() => setShowComments(!showComments)}
-            className="flex items-center gap-1.5 text-gray-600 transition hover:text-gray-900"
+            className="flex items-center gap-1.5 text-ink-3 transition hover:text-ink"
           >
             <IoChatbubbleOutline size={20} />
             {(post.comments?.length || 0) > 0 && (
@@ -155,7 +155,7 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
             )}
           </button>
 
-          <button className="text-gray-600 transition hover:text-gray-900">
+          <button className="text-ink-3 transition hover:text-ink">
             <IoShareOutline size={20} />
           </button>
         </div>
@@ -164,21 +164,21 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
           {isBookmarked ? (
             <IoBookmark size={20} className="text-primary" />
           ) : (
-            <IoBookmarkOutline size={20} className="text-gray-600" />
+            <IoBookmarkOutline size={20} className="text-ink-3" />
           )}
         </button>
       </div>
 
       {/* Comments */}
       {showComments && (
-        <div className="border-t border-gray-100 px-4 py-3">
+        <div className="border-t border-line px-4 py-3">
           <div className="flex items-center gap-2">
             <input
               type="text"
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               placeholder="Add a comment..."
-              className="flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm outline-none focus:border-primary"
+              className="flex-1 rounded-full border border-line bg-canvas px-4 py-2 text-sm outline-none focus:border-primary"
               onKeyDown={(e) => e.key === 'Enter' && handleComment()}
             />
             <button
@@ -256,7 +256,7 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <div className="flex gap-3">
         <Avatar
           src={userProfile?.profileImages?.profilePicture || userProfile?.profileImages?.logo}
@@ -268,7 +268,7 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
             onChange={(e) => setContent(e.target.value)}
             placeholder="What's on your mind?"
             rows={3}
-            className="w-full resize-none text-sm text-gray-800 outline-none placeholder:text-gray-400"
+            className="w-full resize-none text-sm text-ink outline-none placeholder:text-ink-4"
           />
 
           {imagePreview && (
@@ -290,8 +290,8 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
             </div>
           )}
 
-          <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3">
-            <label className="cursor-pointer text-gray-500 transition hover:text-primary">
+          <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
+            <label className="cursor-pointer text-ink-3 transition hover:text-primary">
               <IoImageOutline size={22} />
               <input
                 type="file"
@@ -304,7 +304,7 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
             <button
               onClick={handlePost}
               disabled={posting || (!content.trim() && !imageFile)}
-              className="rounded-full bg-primary px-5 py-1.5 text-sm font-medium text-white transition hover:bg-primary-dark disabled:opacity-50"
+              className="rounded-full bg-primary px-5 py-1.5 text-sm font-medium text-on-primary transition hover:bg-primary-dark disabled:opacity-50"
             >
               {posting ? 'Posting...' : 'Post'}
             </button>
@@ -356,8 +356,8 @@ export default function Feed() {
 
       {posts.length === 0 ? (
         <div className="py-16 text-center">
-          <p className="text-lg font-medium text-gray-400">No posts yet</p>
-          <p className="mt-1 text-sm text-gray-400">Be the first to share something!</p>
+          <p className="text-lg font-medium text-ink-4">No posts yet</p>
+          <p className="mt-1 text-sm text-ink-4">Be the first to share something!</p>
         </div>
       ) : (
         posts.map((post) => (

@@ -10,8 +10,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="CultivaNetwork" />
   <link rel="manifest" href="/images/site.webmanifest" />
-  <meta name="description" content="CultivaNetwork - The professional network for agriculture" />
-  <meta name="theme-color" content="#4CAF50" />
+  <meta name="description" content="Cultiva Network: the professional network for every trade, service and business in your region" />
+  <meta name="theme-color" content="#0f110d" />
+  <!-- Theme before first paint (same key as ThemeContext): no light flash on a dark page -->
+  <script>
+    (function () {
+      var m = 'dark';
+      try { m = localStorage.getItem('@CultivateApp:theme') || 'dark'; } catch (e) {}
+      if (m === 'system') m = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', m === 'light' ? 'light' : 'dark');
+    })();
+  </script>
   <!-- GitHub Pages SPA redirect handler -->
   <script>
     (function(l) {

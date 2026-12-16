@@ -6,9 +6,17 @@ import {
   IoLanguageOutline,
   IoCheckmarkOutline,
   IoChevronForwardOutline,
+  IoContrastOutline,
 } from 'react-icons/io5'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { type ThemeMode, useTheme } from '../contexts/ThemeContext'
+
+const themeModes: { mode: ThemeMode; label: string }[] = [
+  { mode: 'system', label: 'System' },
+  { mode: 'light', label: 'Light' },
+  { mode: 'dark', label: 'Dark' },
+]
 
 const languages = [
   { code: 'en', label: 'English' },
@@ -19,6 +27,7 @@ const languages = [
 
 export default function Settings() {
   const { user, userProfile, updateProfile, signOut } = useAuth()
+  const theme = useTheme()
   const [showPrivacy, setShowPrivacy] = useState(false)
   const [showLanguage, setShowLanguage] = useState(false)
   const [isPublic, setIsPublic] = useState(
@@ -43,53 +52,53 @@ export default function Settings() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="mb-6 text-xl font-bold text-gray-900">Settings</h1>
+      <h1 className="font-display mb-8 text-4xl font-light text-ink">Settings</h1>
 
       <div className="space-y-3">
         <Link
           to="/profile/edit"
-          className="flex items-center justify-between rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-gray-300"
+          className="flex items-center justify-between rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong"
         >
           <div className="flex items-center gap-4">
-            <IoPersonOutline size={22} className="text-gray-500" />
+            <IoPersonOutline size={22} className="text-ink-3" />
             <div>
-              <p className="text-sm font-medium text-gray-900">Edit Profile</p>
-              <p className="text-xs text-gray-500">Update your profile information</p>
+              <p className="text-sm font-medium text-ink">Edit Profile</p>
+              <p className="text-xs text-ink-3">Update your profile information</p>
             </div>
           </div>
-          <IoChevronForwardOutline size={18} className="text-gray-400" />
+          <IoChevronForwardOutline size={18} className="text-ink-4" />
         </Link>
 
         {/* Privacy */}
         <button
           onClick={() => setShowPrivacy(!showPrivacy)}
-          className="flex w-full items-center justify-between rounded-2xl border border-gray-200 bg-white p-4 text-left transition hover:border-gray-300"
+          className="flex w-full items-center justify-between rounded-2xl border border-line bg-surface p-4 text-left transition hover:border-line-strong"
         >
           <div className="flex items-center gap-4">
-            <IoShieldOutline size={22} className="text-gray-500" />
+            <IoShieldOutline size={22} className="text-ink-3" />
             <div>
-              <p className="text-sm font-medium text-gray-900">Privacy</p>
-              <p className="text-xs text-gray-500">Manage your privacy settings</p>
+              <p className="text-sm font-medium text-ink">Privacy</p>
+              <p className="text-xs text-ink-3">Manage your privacy settings</p>
             </div>
           </div>
           <IoChevronForwardOutline
             size={18}
-            className={`text-gray-400 transition ${showPrivacy ? 'rotate-90' : ''}`}
+            className={`text-ink-4 transition ${showPrivacy ? 'rotate-90' : ''}`}
           />
         </button>
         {showPrivacy && (
-          <div className="rounded-2xl border border-gray-200 bg-white p-4">
+          <div className="rounded-2xl border border-line bg-surface p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-900">Public Profile</p>
-                <p className="text-xs text-gray-500">
+                <p className="text-sm font-medium text-ink">Public Profile</p>
+                <p className="text-xs text-ink-3">
                   Allow anyone to see your profile
                 </p>
               </div>
               <button
                 onClick={handlePrivacyToggle}
                 className={`relative h-6 w-11 rounded-full transition ${
-                  isPublic ? 'bg-primary' : 'bg-gray-300'
+                  isPublic ? 'bg-primary' : 'bg-surface-3'
                 }`}
               >
                 <span
@@ -102,27 +111,51 @@ export default function Settings() {
           </div>
         )}
 
+        {/* Appearance (same choices as the app) */}
+        <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-4">
+          <div className="flex items-center gap-4">
+            <IoContrastOutline size={22} className="text-ink-3" />
+            <p className="text-sm font-medium text-ink">Appearance</p>
+          </div>
+          <div role="radiogroup" aria-label="Appearance" className="flex rounded-full bg-surface-2 p-1">
+            {themeModes.map(({ mode, label }) => (
+              <button
+                key={mode}
+                type="button"
+                role="radio"
+                aria-checked={theme.mode === mode}
+                onClick={() => theme.setMode(mode)}
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                  theme.mode === mode ? 'bg-surface text-ink shadow-soft' : 'text-ink-3 hover:text-ink'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Language */}
         <button
           onClick={() => setShowLanguage(!showLanguage)}
-          className="flex w-full items-center justify-between rounded-2xl border border-gray-200 bg-white p-4 text-left transition hover:border-gray-300"
+          className="flex w-full items-center justify-between rounded-2xl border border-line bg-surface p-4 text-left transition hover:border-line-strong"
         >
           <div className="flex items-center gap-4">
-            <IoLanguageOutline size={22} className="text-gray-500" />
+            <IoLanguageOutline size={22} className="text-ink-3" />
             <div>
-              <p className="text-sm font-medium text-gray-900">Language</p>
-              <p className="text-xs text-gray-500">
+              <p className="text-sm font-medium text-ink">Language</p>
+              <p className="text-xs text-ink-3">
                 {languages.find((l) => l.code === selectedLang)?.label || 'English'}
               </p>
             </div>
           </div>
           <IoChevronForwardOutline
             size={18}
-            className={`text-gray-400 transition ${showLanguage ? 'rotate-90' : ''}`}
+            className={`text-ink-4 transition ${showLanguage ? 'rotate-90' : ''}`}
           />
         </button>
         {showLanguage && (
-          <div className="rounded-2xl border border-gray-200 bg-white p-2">
+          <div className="rounded-2xl border border-line bg-surface p-2">
             {languages.map((lang) => (
               <button
                 key={lang.code}
@@ -130,7 +163,7 @@ export default function Settings() {
                   setSelectedLang(lang.code)
                   localStorage.setItem('@CultivateApp:language', lang.code)
                 }}
-                className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm text-gray-700 transition hover:bg-gray-50"
+                className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm text-ink-2 transition hover:bg-surface-2"
               >
                 {lang.label}
                 {selectedLang === lang.code && (
@@ -141,11 +174,11 @@ export default function Settings() {
           </div>
         )}
 
-        <div className="border-t border-gray-200 pt-3">
-          <p className="mb-2 px-1 text-xs text-gray-400">Signed in as {user?.email}</p>
+        <div className="border-t border-line pt-3">
+          <p className="mb-2 px-1 text-xs text-ink-4">Signed in as {user?.email}</p>
           <button
             onClick={signOut}
-            className="flex w-full items-center gap-4 rounded-2xl border border-red-200 bg-white p-4 text-red-600 transition hover:bg-red-50"
+            className="flex w-full items-center gap-4 rounded-2xl border border-danger/40 bg-surface p-4 text-danger transition hover:bg-danger-soft"
           >
             <IoLogOutOutline size={22} />
             <p className="text-sm font-medium">Sign Out</p>
@@ -153,12 +186,12 @@ export default function Settings() {
         </div>
 
         <div className="pt-4 text-center">
-          <div className="flex justify-center gap-3 text-xs text-gray-400">
-            <a href="/privacy-policy.html" className="hover:text-gray-600">
+          <div className="flex justify-center gap-3 text-xs text-ink-4">
+            <a href="/privacy-policy.html" className="hover:text-ink-2">
               Privacy Policy
             </a>
             <span>|</span>
-            <a href="/terms-of-service.html" className="hover:text-gray-600">
+            <a href="/terms-of-service.html" className="hover:text-ink-2">
               Terms of Service
             </a>
           </div>

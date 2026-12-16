@@ -11,9 +11,9 @@ export default function Admin() {
 
   return (
     <div>
-      <h1 className="mb-6 text-xl font-bold text-gray-900">Admin Dashboard</h1>
-      <div className="rounded-2xl border border-gray-200 bg-white p-6">
-        <p className="text-sm text-gray-500">Admin dashboard coming soon.</p>
+      <h1 className="mb-6 text-xl font-bold text-ink">Admin Dashboard</h1>
+      <div className="rounded-2xl border border-line bg-surface p-6">
+        <p className="text-sm text-ink-3">Admin dashboard coming soon.</p>
       </div>
     </div>
   )

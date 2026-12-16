@@ -1,53 +1,434 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #4CAF50;
-  --color-primary-dark: #388E3C;
-  --color-primary-light: #66BB6A;
-  --color-secondary: #7A7A7A;
-  --color-accent: #4CAF50;
-  --color-surface: #ffffff;
-  --color-surface-dark: #0a0a0a;
-  --color-surface-secondary: #f5f5f5;
-  --color-surface-secondary-dark: #1a1a1a;
-  --color-text-primary: #333333;
-  --color-text-primary-dark: #ffffff;
-  --color-text-secondary: #666666;
-  --color-text-secondary-dark: #808080;
-  --color-border: #e0e0e0;
-  --color-border-dark: #2a2a2a;
-  --color-danger: #ef4444;
-  --color-warning: #f59e0b;
-  --color-success: #4CAF50;
+/* Theme: dark ("loam") by default, light from the app's own palette. The values live in CSS variables so one set
+   of utility classes (bg-canvas, text-ink, border-line, bg-primary ...) follows the theme everywhere. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --drop-light: #fff1dc;    /* the point that drops onto the lot, and its glow */
+  --canvas: #0f110d;        /* loam: the page */
+  --surface: #181b16;       /* furrow: raised panels */
+  --surface-2: #20241d;     /* a step above: hovers, inputs */
+  --surface-3: #2a2f26;
+  --line: #2b3027;          /* ridge: hairlines */
+  --line-strong: #3c4236;
+  --ink: #ece7dc;           /* bone: text */
+  --ink-2: #c4c1b7;
+  --ink-3: #9b9e94;         /* stone: secondary text */
+  --ink-4: #6f7369;
+  --primary: #74ad5f;       /* canopy: the brand green, quieter */
+  --primary-strong: #8cc275;
+  --on-primary: #0f110d;
+  --primary-soft: rgb(116 173 95 / 0.14);
+  --danger: #ff6b5e;
+  --danger-soft: rgb(255 107 94 / 0.12);
+  --warning: #f2b450;
+  --info: #7fb2ff;
+  --scrim: rgb(8 9 7 / 0.72);
+  --glass: rgb(24 27 22 / 0.62);
+  --glass-line: rgb(236 231 220 / 0.09);
+  --shadow: 0 1px 0 rgb(236 231 220 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.8);
+  --chrome-1: #f4f4f0;
+  --chrome-2: #a9aca5;
+  --chrome-3: #5d6058;
 }
 
-/* Base styles */
-html, body, #root {
-  height: 100%;
+[data-theme='light'] {
+  color-scheme: light;
+  --drop-light: #2b2722;
+  --canvas: #f2f2ef;
+  --surface: #ffffff;
+  --surface-2: #f3f4f1;
+  --surface-3: #e8e9e4;
+  --line: #e3e4de;
+  --line-strong: #cdcfc7;
+  --ink: #1a1d17;
+  --ink-2: #3c4037;
+  --ink-3: #62665c;
+  --ink-4: #8c9086;
+  --primary: #2e7d32;
+  --primary-strong: #256628;
+  --on-primary: #ffffff;
+  --primary-soft: rgb(46 125 50 / 0.1);
+  --danger: #d93025;
+  --danger-soft: rgb(217 48 37 / 0.08);
+  --warning: #b86e00;
+  --info: #2563eb;
+  --scrim: rgb(20 22 18 / 0.5);
+  --glass: rgb(255 255 255 / 0.7);
+  --glass-line: rgb(26 29 23 / 0.08);
+  --shadow: 0 1px 2px rgb(26 29 23 / 0.04), 0 16px 36px -22px rgb(26 29 23 / 0.22);
+  --chrome-1: #6b6e67;
+  --chrome-2: #3f423b;
+  --chrome-3: #1f211c;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-strong);
+  --color-primary-light: var(--primary-strong);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--primary);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-success: var(--primary);
+  --color-info: var(--info);
+  --color-scrim: var(--scrim);
+  --color-glass: var(--glass);
+  --color-glass-line: var(--glass-line);
+
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+
+  --shadow-soft: var(--shadow);
+  --ease-field: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Scrollbar styling */
+/* Display type: Newsreader at its large optical size, light and tight */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input,
+textarea,
+select {
+  color: var(--ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-4);
+}
+
+/* Glass: the floating nav and sheets (the app's tab-bar pill) */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+}
+
+/* Chrome: the monogram's metal, for the one element that carries it */
+.text-chrome {
+  background: linear-gradient(160deg, var(--chrome-1) 0%, var(--chrome-2) 48%, var(--chrome-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Film grain over the dark canvas (very light; off in light mode) */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  /* a small pre-made noise tile on its own layer (an SVG noise filter here was redrawn on every repaint, which slowed phone scrolling) */
+  background-image: url('/images/grain.png');
+  background-size: 192px 192px;
+  will-change: transform;
+  transform: translateZ(0);
+}
+[data-theme='light'] .grain::after {
+  display: none;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
+  height: 8px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #c0c0c0;
-  border-radius: 3px;
+  background: var(--line-strong);
+  border-radius: 8px;
+  border: 2px solid var(--canvas);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #a0a0a0;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The hero monogram's depth: only on the dark ground (on light it reads as a grey halo) */
+[data-theme='dark'] .mark-shadow {
+  filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.45));
+}
+
+/* the legal panel slides in from the right */
+@keyframes legal-in {
+  from { transform: translateX(32px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* The comment tool (dev only) docks its notes panel on the right and narrows the page with a margin; fixed layers ignore
+   that margin, so the ones marked .pc-fit step aside for it (otherwise the legal panel would open under the dock). The class
+   html.pc-docked never exists on the live site. */
+html.pc-docked .pc-fit {
+  right: var(--pc-w) !important;
+}
+
+/* Round the side scroll panel's scale the page's travelling lines thin away, so none crosses it. Only in a soft
+   oval round the scale itself (a fade down the whole right edge shows as a streak). With the notes panel docked, the scale
+   steps aside and the clearing moves with it. */
+[data-line-field] {
+  --rail-gap: 0px;
+  /* where the map ends on screen: above it the map draws the lines in its own colour, so the field's own line is hidden there,
+     coming in over the map's soft foot. -200px: no map, nothing hidden */
+  --map-end: -200px;
+  -webkit-mask-image: radial-gradient(64px 24vh at calc(100% - var(--rail-gap) - 26px) 50%, transparent 30%, #000 100%),
+    linear-gradient(to bottom, transparent calc(var(--map-end) - 14vh), #000 calc(var(--map-end) + 2vh));
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(64px 24vh at calc(100% - var(--rail-gap) - 26px) 50%, transparent 30%, #000 100%),
+    linear-gradient(to bottom, transparent calc(var(--map-end) - 14vh), #000 calc(var(--map-end) + 2vh));
+  mask-composite: intersect;
+}
+html.pc-docked [data-line-field] {
+  --rail-gap: var(--pc-w);
+}
+
+/* The page's top and bottom bars: one translucent glass, the page
+   showing through softly blurred and a touch richer, with a hairline edge where it meets the page */
+.glass-bar {
+  background: color-mix(in oklab, var(--canvas) 62%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  border-color: var(--glass-line);
+}
+
+/* Touch devices: live blur behind glass, and the film grain, cost most of a
+   phone's frame while scrolling. There the glass becomes a near-opaque tint and the grain is left out (invisible at phone density). */
+@media (pointer: coarse) {
+  .grain::after {
+    display: none;
+  }
+  .glass,
+  [class*='backdrop-blur'] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .glass {
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+  }
+  header.is-scrolled,
+  .glass-bar {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: color-mix(in srgb, var(--canvas) 94%, transparent) !important;
+  }
+}
+
+/* layers that move every scroll frame: their own compositor layer from the start */
+/* (not the site's plane: a GPU layer keeps the size it was first drawn at, and that plane starts far away) */
+[data-scene-inner],
+[data-founder-img],
+[data-closing-phone] {
+  will-change: transform;
+}
+
+/* the hero's lines on touch screens: drawn once, drifting slowly on the GPU (no redraw) */
+@keyframes contour-drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1.03) rotate(-0.6deg); }
+  to { transform: translate3d(1.5%, 1%, 0) scale(1.07) rotate(0.6deg); }
+}
+.contour-drift {
+  animation: contour-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* the site's map layer: it reaches a screen above its section, behind the pause's sentence, and stays clear down
+   to just below the pause's line (--clear, measured by the page), rising in over the next part of the screen: the drawing and the ring
+   pass behind the words and the line, never through them (wide screens with motion only). How the place appears is drawn by the 3D
+   scene itself (siteState.reveal) */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* the clear band at the top lets go once the map's own section is on
+     screen (--keep: 1 -> 0), so the map fills the section */
+  .geo-lens.geo-rise {
+    --clip: calc(var(--clear, 45%) * var(--keep, 1));
+    /* and its foot fades out into the page toward the founders, instead of ending in a hard edge */
+    -webkit-mask-image: linear-gradient(to bottom, transparent var(--clip), #000 calc(var(--clip) + 22vh), #000 calc(100% - 18vh), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent var(--clip), #000 calc(var(--clip) + 22vh), #000 calc(100% - 18vh), transparent 100%);
+  }
+}
+
+/* the site's slow light */
+@keyframes geo-sweep {
+  from { background-position: 10% 0%; }
+  to { background-position: 90% 100%; }
+}
+.geo-sweep {
+  background: radial-gradient(40% 30% at 50% 50%, rgba(255, 240, 210, 0.35), transparent 70%) no-repeat;
+  background-size: 160% 160%;
+  animation: geo-sweep 14s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .geo-sweep { animation: none; }
+}
+
+/* the founders' faces: cut out along hand-traced outlines, turned and scaled so both pairs of eyes
+   sit on the same two points, and colour graded as a set (muted, warm, soft edges baked into the image). The page shows the grade as
+   is; hover warms it a touch */
+/* the measure copy over the map: frosted glass right behind the text block only,
+   its edges feathered on all four sides, so the map stays bright everywhere and is only softly blurred under the words */
+.geo-frost {
+  -webkit-backdrop-filter: blur(16px) saturate(0.85) brightness(0.78);
+  backdrop-filter: blur(16px) saturate(0.85) brightness(0.78);
+  background: color-mix(in oklab, var(--canvas) 28%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+.founder-face {
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  opacity: 0.94;
+  transition: filter 0.9s ease;
+}
+.founder-face:hover { filter: saturate(1.25) brightness(1.04); }
+/* the faces' survey lines: hairline, the site's ink, fading out toward the shoulders like the photo does */
+.founder-lines {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.8px;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
+}
+.founder-lines path { vector-effect: non-scaling-stroke; }
+@media (prefers-reduced-motion: reduce) {
+  .founder-face { transition: none; }
+}
+
+/* The founders' faces' place (the field's own rings draw them there) */
+.founder-portrait {
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  pointer-events: none;
+}
+
+
+/* The side scroll panel's lit ticks: a brighter, longer, glowing copy of the ticks, seen only in a soft band round where you
+   are (--at, set by the page as you scroll): a band of mask shaped like the old per-tick glow, which fell to about a third 26px away */
+.scrub-lit {
+  --at: 0%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--at) - 56px), rgb(0 0 0 / 0.37) calc(var(--at) - 26px), #000 var(--at),
+    rgb(0 0 0 / 0.37) calc(var(--at) + 26px), transparent calc(var(--at) + 56px));
+  mask-image: linear-gradient(to bottom, transparent calc(var(--at) - 56px), rgb(0 0 0 / 0.37) calc(var(--at) - 26px), #000 var(--at),
+    rgb(0 0 0 / 0.37) calc(var(--at) + 26px), transparent calc(var(--at) + 56px));
+}
+.scrub-lit > span { box-shadow: 0 0 7px rgb(236 231 220 / 0.75); }
+
+/* The side scroll panel's section name morphs like the lines: the old name's letters dissolve and
+   the new name's letters form in the same place, one after another, each drawn up from a thin line as the survey lines are */
+.scrub-word {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-shadow: 0 1px 14px var(--canvas), 0 0 2px var(--canvas);
+}
+.scrub-word > span {
+  display: inline-block;
+  transform-origin: 50% 60%;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+/* no blur, and no overlap. The old name folds away to a line
+   first, then the new one unfolds from it, letter by letter */
+.scrub-in > span {
+  animation-name: scrub-letter-in;
+  animation-duration: 340ms;
+}
+.scrub-out > span {
+  animation-name: scrub-letter-out;
+  animation-duration: 170ms;
+  animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+}
+@keyframes scrub-letter-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes scrub-letter-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrub-word > span {
+    animation-duration: 1ms;
+  }
 }
